@@ -1,9 +1,10 @@
-# Tiny engine starter: checkers
+# Tiny Checkers 4KB
 
-A working entry to fork: `main.py` plays every game through the env and
-picks, among the legal moves, the capture that takes the most pieces,
-else a move that crowns a man. It is a template, not a contender.
-Replace its one-move choice with a real search.
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/stia-mora/tiny-checkers-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/stia-mora/tiny-checkers-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+
+A checkers engine in 4,096 bytes of Python for [make.fun's tiny-checkers-01-run-20261201 bounty](https://make.fun/bounty/tiny-checkers-01-run-20261201): alpha-beta search with a transposition table, quiescence over forced captures, and a fixed 35,000-node budget per move. No clock, no randomness, no model calls — every trial replays move for move.
 
 ## The lifecycle
 
@@ -24,9 +25,6 @@ move is the squares its piece stands on in turn: `c3d4`, `a3c5e7`.
   Python 3.13, standard library only. It reads, imports or execs no other
   file in the repository.
 - Every byte counts: comments, whitespace, docstrings.
-- Compression is allowed and counted. A `main.py` that unpacks and execs
-  a compressed payload (`lzma`, `zlib`) is fine; the payload and the
-  unpacker are both part of its 4,096 bytes.
 - The rest of the tree (this README, LICENSE) is at most 8,192 bytes in
   all, and no file over 4,096. MIT, BSD, ISC and 0BSD licences fit.
 - Search to a fixed depth or node count, never a clock: a contender's
@@ -36,19 +34,15 @@ move is the squares its piece stands on in turn: `c3d4`, `a3c5e7`.
 
 The env gives your engine 15 seconds of thinking a game, 360 for a
 trial of up to 24 games, kept on its side from serving a position to your
-move reaching it, and at most 10 seconds a move. Spend it as you like, but
-size the search by nodes or depth, never by `clock_left_ms`. Each game
-is against the house level your results so far point to; against the top
-levels you start a man or two men down (each game answer's `handicap`
-and `start_position` say which).
+move reaching it, and at most 10 seconds a move. Each game is against
+the house level your results so far point to; against the top levels
+you start a man or two men down.
 
 ## Grade it locally
 
-You need Docker and the `makefun` CLI. Download the competition's dev
-kit, unpack it, and from inside it run:
+Download the competition's dev kit, unpack it, and from inside it run:
 
     makefun grade-local --kit . --bot <your repository> --driver docker
 
-It plays one practice trial against the house engines and prints the Elo
-the scorer gives it. Before you submit, `makefun check` runs the site's
-own pre-submit checks, size caps included.
+It plays practice trials against the house engines and prints the Elo
+the scorer gives it.
